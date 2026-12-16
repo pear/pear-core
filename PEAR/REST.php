@@ -454,7 +454,15 @@ class PEAR_REST
                 if ($chunk_size === 0) {
                     break;
                 }
-                $data .= fread($fp, $chunk_size);
+
+                $chunk_data = '';
+                $to_read = $chunk_size;
+                do {
+                    $chunk_data .= fread($fp, $to_read);
+                    $to_read = $chunk_size - strlen($chunk_data);
+                } while ($to_read > 0);
+                $data .= $chunk_data;
+
                 fgets($fp); // Skip the trailing CRLF
             }
         } else {
