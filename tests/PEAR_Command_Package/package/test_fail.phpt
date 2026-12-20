@@ -24,6 +24,9 @@ $errmsg = 'XML error: Empty document at line 1'; // got this <8.4
 if (version_compare(phpversion(), '8.4.0', '<')) {
     $errmsg = 'XML error: Not well-formed (invalid token) at line 1'; // got this 8.4+
 }
+if (version_compare(phpversion(), '5.6.0', '<')) {
+    $errmsg = 'XML error: no element found at line 1'; // got this 5.5-
+}
 
 $phpunit->assertEquals(array (
   0 => 
