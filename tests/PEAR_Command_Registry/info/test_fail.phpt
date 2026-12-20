@@ -20,21 +20,10 @@ $phpunit->assertErrors(array(
 ), '1 params');
 touch($temp_path . DIRECTORY_SEPARATOR . 'smong.xml');
 $e = $command->run('info', array(), array($temp_path . DIRECTORY_SEPARATOR . 'smong.xml'));
-/*
-if (version_compare(phpversion(), '5.0.0', '>=')) {
-    if (version_compare(phpversion(), '5.0.3', '>=')) {
-        $err = 'Invalid document end';
-    } else {
-        $err = 'XML_ERR_DOCUMENT_END';
-    }
-} else {
-    $err = 'no element found';
-}
-*/
-// Ubuntu used by Github Actions seems to have the above difference backported, mostly
-$err = 'Not well-formed (invalid token)'; // got this on 5.6 and up
-if (version_compare(phpversion(), '5.6.0', '<')) {
-    $err = 'no element found'; 				// got this on 5.5 & 5.4
+
+$errmsg = 'XML error: no element found at line 1'; // got this <8.4
+if (version_compare(phpversion(), '8.4.0', '<')) {
+    $errmsg = 'XML error: Not well-formed (invalid token) at line 1'; // got this 8.4+
 }
 
 $phpunit->assertErrors(array(

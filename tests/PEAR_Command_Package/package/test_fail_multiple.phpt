@@ -22,22 +22,12 @@ $phpunit->assertErrors(array(
     array('package' => 'PEAR_Error', 'message' => 'Cannot package, errors in second package file'),
 ), 'ret');
 $phpunit->assertIsa('PEAR_Error', $ret, 'bloob.xml');
-/*
-if (version_compare(phpversion(), '5.0.0', '>=')) {
-    if (version_compare(phpversion(), '5.0.3', '>=')) {
-        $errmsg = 'XML error: Invalid document end at line 1';
-    } else {
-        $errmsg = 'XML error: XML_ERR_DOCUMENT_END at line 1';
-    }
-} else {
-    $errmsg = 'XML error: no element found at line 1';
+
+$errmsg = 'XML error: no element found at line 1'; // got this <8.4
+if (version_compare(phpversion(), '8.4.0', '<')) {
+    $errmsg = 'XML error: Not well-formed (invalid token) at line 1'; // got this 8.4+
 }
-*/
-// Ubuntu used by Github Actions seems to have the above difference backported, mostly
-$errmsg = 'XML error: Not well-formed (invalid token) at line 1'; // got this on 5.6 and up
-if (version_compare(phpversion(), '5.6.0', '<')) {
-    $errmsg = 'XML error: no element found at line 1';	// got this on 5.5 & 5.4
-}
+
 $phpunit->assertEquals(array (
   0 =>
   array (
