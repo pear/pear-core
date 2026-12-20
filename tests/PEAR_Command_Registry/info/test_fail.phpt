@@ -28,7 +28,7 @@ if (version_compare(phpversion(), '8.4.0', '<')) {
 
 $phpunit->assertErrors(array(
     array('package' => 'PEAR_PackageFile', 'message' => 'package.xml "' . $temp_path . DIRECTORY_SEPARATOR . 'smong.xml" has no package.xml <package> version'),
-    array('package' => 'PEAR_Error', 'message' => "XML error: $err at line 1"),
+    array('package' => 'PEAR_Error', 'message' => "XML error: $errmsg at line 1"),
 ), 'invalid file');
 $e = $command->run('info', array(), array('gronk/php_dir'));
 $phpunit->assertErrors(array(
