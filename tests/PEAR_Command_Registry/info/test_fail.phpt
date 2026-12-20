@@ -26,7 +26,7 @@ if (version_compare(phpversion(), '8.4.0', '<')) {
     $errmsg = 'Not well-formed (invalid token)'; // got this 8.4+
 }
 if (version_compare(phpversion(), '5.6.0', '<')) {
-    $errmsg = 'XML error: no element found at line 1'; // got this 5.5-
+    $errmsg = 'no element found'; // got this 5.5-
 }
 
 $phpunit->assertErrors(array(
