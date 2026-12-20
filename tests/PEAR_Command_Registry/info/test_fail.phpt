@@ -32,7 +32,7 @@ if (version_compare(phpversion(), '5.0.0', '>=')) {
 }
 */
 // Ubuntu used by Github Actions seems to have the above difference backported, mostly
-$err = 'Invalid document end';     			// got this on 5.6 and up
+$err = 'Not well-formed (invalid token)'; // got this on 5.6 and up
 if (version_compare(phpversion(), '5.6.0', '<')) {
     $err = 'no element found'; 				// got this on 5.5 & 5.4
 }

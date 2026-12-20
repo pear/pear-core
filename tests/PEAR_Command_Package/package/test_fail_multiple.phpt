@@ -34,7 +34,7 @@ if (version_compare(phpversion(), '5.0.0', '>=')) {
 }
 */
 // Ubuntu used by Github Actions seems to have the above difference backported, mostly
-$errmsg = 'XML error: Invalid document end at line 1';	// got this on 5.6 and up
+$errmsg = 'XML error: Not well-formed (invalid token) at line 1'; // got this on 5.6 and up
 if (version_compare(phpversion(), '5.6.0', '<')) {
     $errmsg = 'XML error: no element found at line 1';	// got this on 5.5 & 5.4
 }
