@@ -25,6 +25,9 @@ $errmsg = 'Empty document'; // got this <8.4
 if (version_compare(phpversion(), '8.4.0', '<')) {
     $errmsg = 'Not well-formed (invalid token)'; // got this 8.4+
 }
+if (version_compare(phpversion(), '5.6.0', '<')) {
+    $errmsg = 'XML error: no element found at line 1'; // got this 5.5-
+}
 
 $phpunit->assertErrors(array(
     array('package' => 'PEAR_PackageFile', 'message' => 'package.xml "' . $temp_path . DIRECTORY_SEPARATOR . 'smong.xml" has no package.xml <package> version'),
