@@ -21,9 +21,9 @@ $phpunit->assertErrors(array(
 touch($temp_path . DIRECTORY_SEPARATOR . 'smong.xml');
 $e = $command->run('info', array(), array($temp_path . DIRECTORY_SEPARATOR . 'smong.xml'));
 
-$errmsg = 'XML error: Empty document at line 1'; // got this <8.4
+$errmsg = 'Empty document'; // got this <8.4
 if (version_compare(phpversion(), '8.4.0', '<')) {
-    $errmsg = 'XML error: Not well-formed (invalid token) at line 1'; // got this 8.4+
+    $errmsg = 'Not well-formed (invalid token)'; // got this 8.4+
 }
 
 $phpunit->assertErrors(array(
