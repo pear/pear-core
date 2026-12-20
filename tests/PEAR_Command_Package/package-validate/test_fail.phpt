@@ -13,7 +13,7 @@ require_once dirname(dirname(__FILE__)) . DIRECTORY_SEPARATOR . 'setup.php.inc';
 touch($temp_path . DIRECTORY_SEPARATOR . 'bloob.xml');
 $ret = $command->run('package-validate', array(), array($temp_path . DIRECTORY_SEPARATOR . 'bloob.xml'));
 
-$errmsg = 'XML error: no element found at line 1'; // got this <8.4
+$errmsg = 'XML error: Empty document at line 1'; // got this <8.4
 if (version_compare(phpversion(), '8.4.0', '<')) {
     $errmsg = 'XML error: Not well-formed (invalid token) at line 1'; // got this 8.4+
 }
