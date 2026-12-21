@@ -93,9 +93,9 @@
   <email>mj@php.net</email>
   <active>no</active>
  </helper>
- <date>2026-01-25</date>
+ <date>2026-12-21</date>
  <version>
-  <release>1.10.18</release>
+  <release>1.10.19</release>
   <api>1.10.1</api>
  </version>
  <stability>
@@ -104,7 +104,12 @@
  </stability>
  <license uri="http://opensource.org/licenses/bsd-license.php">New BSD License</license>
  <notes>
-* PR #164: don't use report_memleaks with 8.5+
+* ISS#167: --configureoptions crashes with TypeError on PHP 8.5
+* ISS#170: Security policy
+* PR #169: add message about PECL deprecated by PIE
+* PR #171: fix PHP 8.5 and 8.6 deprecations
+* PR #173: Fix reading chunked encoded HTTP results in REST driver
+* PR #174: update XML errors for message change
  </notes>
  <contents>
   <dir name="/">
@@ -1414,6 +1419,27 @@ http://pear.php.net/advisory-20110228.txt
    <license uri="http://opensource.org/licenses/bsd-license.php">New BSD License</license>
    <notes>
 * PR #164: don't use report_memleaks with 8.5+
+   </notes>
+  </release>
+
+  <release>
+   <date>2026-12-21</date>
+   <version>
+    <release>1.10.19</release>
+    <api>1.10.1</api>
+   </version>
+   <stability>
+    <release>stable</release>
+    <api>stable</api>
+   </stability>
+   <license uri="http://opensource.org/licenses/bsd-license.php">New BSD License</license>
+   <notes>
+* ISS#167: --configureoptions crashes with TypeError on PHP 8.5
+* ISS#170: Security policy
+* PR #169: add message about PECL deprecated by PIE
+* PR #171: fix PHP 8.5 and 8.6 deprecations
+* PR #173: Fix reading chunked encoded HTTP results in REST driver
+* PR #174: update XML errors for message change
    </notes>
   </release>
 
