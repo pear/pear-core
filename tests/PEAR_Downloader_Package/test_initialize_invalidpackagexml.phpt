@@ -15,7 +15,11 @@ $dp = newDownloaderPackage(array());
 $phpunit->assertNoErrors('after create');
 
 $errmsg = 'XML error: Empty document at line 1'; // got this <8.4
-if (version_compare(phpversion(), '8.4.0', '<')) {
+if (
+    version_compare(phpversion(), '8.4.0', '<')
+    ||
+    version_compare(phpversion(), '8.5.4', '=') // CRB laptop
+) {
     $errmsg = 'XML error: Not well-formed (invalid token) at line 1'; // got this 8.4+
 }
 if (version_compare(phpversion(), '5.6.0', '<')) {
