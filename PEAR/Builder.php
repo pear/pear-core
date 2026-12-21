@@ -85,7 +85,8 @@ class PEAR_Builder extends PEAR_Common
      */
     function _parseConfigureOptions($options)
     {
-        $data = '<XML><PROPERTIES ' . $options . ' /></XML>';
+        $quotedOptions = preg_replace('/=(\S+)/', '="$1"', $options);
+        $data = '<XML><PROPERTIES ' . $quotedOptions . ' /></XML>';
         $parser = xml_parser_create('ISO-8859-1');
         xml_parser_set_option($parser, XML_OPTION_CASE_FOLDING, 0);
         xml_set_element_handler(
@@ -394,7 +395,7 @@ class PEAR_Builder extends PEAR_Common
         if ($configure_options) {
             foreach ($configure_options as $option) {
                 $default = array_key_exists('default', $option) ? $option['default'] : null;
-                if (array_key_exists($option['name'], $this->_parsed_configure_options)) {
+                if (is_array($this->_parsed_configure_options) && array_key_exists($option['name'], $this->_parsed_configure_options)) {
                     $response = $this->_parsed_configure_options[$option['name']];
                 } else {
                     list($response) = $this->ui->userDialog(
